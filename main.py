@@ -72,7 +72,11 @@ async def init_location_simulator():
         if not rsds:
             raise RuntimeError("No devices found")
 
-        device = rsds[0]
+        # prioritize usb devices
+        if len(rsds) > 1:
+            device = [d for d in rsds if "USB" in d.name][0]
+        else:
+            device = rsds[0]
 
         await device.connect()
 
